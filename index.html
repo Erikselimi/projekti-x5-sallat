@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapësira Shkollore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Hapësira Shkollore</h2>
+
+            <nav>
+                <button>Paneli Kryesor</button>
+                <button>Dhomat</button>
+                <button>Rezervimet</button>
+                <button>Pajisjet</button>
+            </nav>
+        </aside>
+
+        <!-- Përmbajtja kryesore -->
+        <main class="main-content">
+
+            <!-- Titulli i faqes -->
+            <header class="page-header">
+                <h1>Paneli Kryesor</h1>
+                <p>Përmbledhje e rezervimeve të shkollës</p>
+            </header>
+
+            <!-- Statistikat -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <h3>Numri i Dhomave</h3>
+                    <p>12</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Rezervimet Aktive</h3>
+                    <p>8</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Dhoma të lira</h3>
+                    <p>4</p>
+                </div>
+
+            </section>
+
+            <!-- Rezervimet e fundit -->
+            <section class="recent-reservations">
+                <h2>Rezervimet e Fundit</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dhoma</th>
+                            <th>Data</th>
+                            <th>Rezervuar nga</th>
+                            <th>Statusi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Laboratori i TIK-ut</td>
+                            <td>15.12.2026</td>
+                            <td>Mësimdhënësi 1</td>
+                            <td>Miratuar</td>
+                            <td><span class="status approved">Miratuar</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+
+    </div>
+<script src="js/app.js"></script>
+</body>
+</html>

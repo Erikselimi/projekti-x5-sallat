@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f5f7;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #1e293b;
+    color:white;
+    padding: 20px;
+    }
+
+.main-content {
+    flex: 1;
+    padding: 15px;
+}
+
+
+.statistics {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 8px 0;
+    
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin: 0 0 30px 0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar button {
+    background-color: rgba(24, 53, 87, 0.877);   
+    color: lightgray;              
+    border: none;             
+    padding:  12px 16px;           
+    text-align: left;         
+    font-size: 16px;          
+    border-radius: 8px;      
+    cursor: pointer;   
+    width: 100%;          
+}
+
+.sidebar button:hover {
+    background-color: #334155;
+}
+.sidebar button.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+.page-header {
+     margin-bottom: 30px;
+   
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #1e293b;
+    margin: 0 0 10px 0;
+    
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+    
+}
+
+.recent-reservations {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.recent-reservations h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin: 0 0 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    color: #64748b;
+    font-size: 14px;
+    border-bottom: 2px solid #e2e8f0;
+    
+}
+
+td {
+    padding: 12px;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+    
+}
+
+.recent-reservations {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.recent-reservations h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin: 0 0 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.approved {
+    background-color: lightgreen;   
+    color: darkgreen;              
+}
+
+@media (max-width: 768px) {
+
+    
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .statistics {
+        flex-direction: column;
+      
+    }
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
