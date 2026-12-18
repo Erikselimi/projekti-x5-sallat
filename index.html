@@ -3,83 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hapësira Shkollore</title>
+    <title>Rezervimi i Sallave të Shkollës</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-    <div class="dashboard-layout">
-
-        <!-- Sidebar -->
+    <div class="app-shell">
         <aside class="sidebar">
-            <h2>Hapësira Shkollore</h2>
-
-            <nav>
-                <button>Paneli Kryesor</button>
-                <button>Dhomat</button>
-                <button>Rezervimet</button>
-                <button>Pajisjet</button>
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">R</span>
+                <div>
+                    <strong>SHMG</strong>
+                    <small>Rezervime sallash</small>
+                </div>
+            </div>
+            <nav aria-label="Navigimi kryesor">
+                <button class="nav-button active" type="button" data-view="dashboard">Paneli kryesor</button>
+                <button class="nav-button" type="button" data-view="reservations">Rezervimet</button>
             </nav>
         </aside>
 
-        <!-- Përmbajtja kryesore -->
         <main class="main-content">
-
-            <!-- Titulli i faqes -->
             <header class="page-header">
-                <h1>Paneli Kryesor</h1>
-                <p>Përmbledhje e rezervimeve të shkollës</p>
+                <div>
+                    <p class="eyebrow">X-5 · 2026/2027</p>
+                    <h1 id="page-title">Paneli kryesor</h1>
+                </div>
+                <button id="new-reservation-button" class="primary-button" type="button">+ Rezervim i ri</button>
             </header>
 
-            <!-- Statistikat -->
-            <section class="statistics">
-
-                <div class="stat-card">
-                    <h3>Numri i Dhomave</h3>
-                    <p>12</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Rezervimet Aktive</h3>
-                    <p>8</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Dhoma të lira</h3>
-                    <p>4</p>
-                </div>
-
+            <section class="statistics" aria-label="Statistika">
+                <article class="stat-card">
+                    <span>Totali i rezervimeve</span>
+                    <strong id="total-stat">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Të miratuara</span>
+                    <strong id="approved-stat">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Në pritje</span>
+                    <strong id="pending-stat">0</strong>
+                </article>
             </section>
 
-            <!-- Rezervimet e fundit -->
-            <section class="recent-reservations">
-                <h2>Rezervimet e Fundit</h2>
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Rezervimet</h2>
+                        <p>Menaxho sallat dhe kohët e rezervuara</p>
+                    </div>
+                    <div class="filters">
+                        <label>
+                            <span class="sr-only">Kërko</span>
+                            <input id="search-input" type="search" placeholder="Kërko sallën ose personin">
+                        </label>
+                        <label>
+                            <span class="sr-only">Filtro statusin</span>
+                            <select id="status-filter">
+                                <option value="all">Të gjitha statuset</option>
+                                <option value="Miratuar">Miratuar</option>
+                                <option value="Në pritje">Në pritje</option>
+                                <option value="Anuluar">Anuluar</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Dhoma</th>
-                            <th>Data</th>
-                            <th>Rezervuar nga</th>
-                            <th>Statusi</th>
-                        </tr>
-                    </thead>
+                <div id="form-wrap" class="form-wrap" hidden>
+                    <form id="reservation-form" novalidate>
+                        <h3 id="form-title">Shto rezervim</h3>
+                        <div class="form-grid">
+                            <label>
+                                Salla
+                                <select id="room-input" required>
+                                    <option value="">Zgjidh sallën</option>
+                                    <option>Salla Konferencave</option>
+                                    <option>Laboratori i TIK-ut</option>
+                                    <option>Salla e Sportit</option>
+                                    <option>Salla e Muzikës</option>
+                                    <option>Biblioteka</option>
+                                </select>
+                            </label>
+                            <label>
+                                Data
+                                <input id="date-input" type="date" required>
+                            </label>
+                            <label>
+                                Ora e fillimit
+                                <input id="start-input" type="time" required>
+                            </label>
+                            <label>
+                                Ora e mbarimit
+                                <input id="end-input" type="time" required>
+                            </label>
+                            <label>
+                                Rezervuar nga
+                                <input id="person-input" type="text" maxlength="60" required>
+                            </label>
+                            <label>
+                                Statusi
+                                <select id="status-input" required>
+                                    <option value="Në pritje">Në pritje</option>
+                                    <option value="Miratuar">Miratuar</option>
+                                    <option value="Anuluar">Anuluar</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p id="form-message" class="form-message" role="alert"></p>
+                        <div class="form-actions">
+                            <button id="cancel-button" class="secondary-button" type="button">Anulo</button>
+                            <button class="primary-button" type="submit">Ruaj rezervimin</button>
+                        </div>
+                    </form>
+                </div>
 
-                    <tbody>
-                        <tr>
-                            <td>Laboratori i TIK-ut</td>
-                            <td>15.12.2026</td>
-                            <td>Mësimdhënësi 1</td>
-                            <td>Miratuar</td>
-                            <td><span class="status approved">Miratuar</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Salla</th>
+                                <th>Data</th>
+                                <th>Ora</th>
+                                <th>Rezervuar nga</th>
+                                <th>Statusi</th>
+                                <th>Veprime</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-body"></tbody>
+                    </table>
+                </div>
+                <p id="empty-message" class="empty-message" hidden>Nuk u gjetën rezervime.</p>
             </section>
-
         </main>
-
     </div>
-<script src="js/app.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

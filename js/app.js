@@ -1,14 +1,223 @@
-const buttons = document.querySelectorAll(".sidebar button");
+const STORAGE_KEY = "school-room-reservations";
 
-buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
+const defaultReservations = [
+    { id: 1, room: "Laboratori i TIK-ut", date: "2026-12-15", start: "09:00", end: "10:30", person: "Mësimdhënësi 1", status: "Miratuar" },
+    { id: 2, room: "Salla e Muzikës", date: "2026-12-16", start: "11:00", end: "12:00", person: "Mësimdhënësi 2", status: "Në pritje" },
+    { id: 3, room: "Salla Konferencave", date: "2026-12-17", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
+    { id: 4, room: "Salla e Sportit", date: "2026-12-18", start: "10:00", end: "11:00", person: "Mësuesi i sportit", status: "Anuluar" },
+    { id: 5, room: "Biblioteka", date: "2026-12-19", start: "12:00", end: "13:00", person: "Bibliotekarja", status: "Miratuar" }
+];
 
-        // 1. remove "active" from every button
-        buttons.forEach(function (btn) {
-            btn.classList.remove("active");
-        });
+let reservations = loadReservations();
+let editingId = null;
 
-        // 2. add "active" to the clicked button
-        button.classList.add(   );   // fill this in
+const elements = {
+    body: document.querySelector("#reservations-body"),
+    search: document.querySelector("#search-input"),
+    statusFilter: document.querySelector("#status-filter"),
+    formWrap: document.querySelector("#form-wrap"),
+    form: document.querySelector("#reservation-form"),
+    formTitle: document.querySelector("#form-title"),
+    formMessage: document.querySelector("#form-message"),
+    room: document.querySelector("#room-input"),
+    date: document.querySelector("#date-input"),
+    start: document.querySelector("#start-input"),
+    end: document.querySelector("#end-input"),
+    person: document.querySelector("#person-input"),
+    status: document.querySelector("#status-input"),
+    empty: document.querySelector("#empty-message"),
+    total: document.querySelector("#total-stat"),
+    approved: document.querySelector("#approved-stat"),
+    pending: document.querySelector("#pending-stat")
+};
+
+function loadReservations() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [...defaultReservations];
+    } catch (error) {
+        console.error("Nuk u ngarkuan rezervimet nga localStorage:", error);
+        return [...defaultReservations];
+    }
+}
+
+function saveReservations() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
+}
+
+function formatDate(date) {
+    const parts = date.split("-");
+    return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : date;
+}
+
+function escapeStatusClass(status) {
+    if (status === "Miratuar") return "status-miratuar";
+    if (status === "Anuluar") return "status-anuluar";
+    return "status-ne-pritje";
+}
+
+function renderReservations() {
+    const searchText = elements.search.value.trim().toLowerCase();
+    const statusText = elements.statusFilter.value;
+    const filtered = reservations.filter((item) => {
+        const matchesSearch = item.room.toLowerCase().includes(searchText) ||
+            item.person.toLowerCase().includes(searchText);
+        const matchesStatus = statusText === "all" || item.status === statusText;
+        return matchesSearch && matchesStatus;
+    });
+
+    elements.body.replaceChildren();
+    for (const item of filtered) {
+        const row = document.createElement("tr");
+
+        const roomCell = document.createElement("td");
+        roomCell.textContent = item.room;
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(item.date);
+        const timeCell = document.createElement("td");
+        timeCell.textContent = `${item.start}–${item.end}`;
+        const personCell = document.createElement("td");
+        personCell.textContent = item.person;
+        const statusCell = document.createElement("td");
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `status ${escapeStatusClass(item.status)}`;
+        statusBadge.textContent = item.status;
+        statusCell.append(statusBadge);
+        const actionsCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "action-button";
+        editButton.textContent = "Ndrysho";
+        editButton.dataset.action = "edit";
+        editButton.dataset.id = String(item.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "action-button delete";
+        deleteButton.textContent = "Fshi";
+        deleteButton.dataset.action = "delete";
+        deleteButton.dataset.id = String(item.id);
+
+        actionsCell.append(editButton, deleteButton);
+        row.append(roomCell, dateCell, timeCell, personCell, statusCell, actionsCell);
+        elements.body.append(row);
+    }
+
+    elements.empty.hidden = filtered.length !== 0;
+    elements.total.textContent = String(reservations.length);
+    elements.approved.textContent = String(reservations.filter((item) => item.status === "Miratuar").length);
+    elements.pending.textContent = String(reservations.filter((item) => item.status === "Në pritje").length);
+}
+
+function openForm(item = null) {
+    editingId = item ? item.id : null;
+    elements.formTitle.textContent = item ? "Ndrysho rezervimin" : "Shto rezervim";
+    elements.formMessage.textContent = "";
+    elements.room.value = item ? item.room : "";
+    elements.date.value = item ? item.date : "";
+    elements.start.value = item ? item.start : "";
+    elements.end.value = item ? item.end : "";
+    elements.person.value = item ? item.person : "";
+    elements.status.value = item ? item.status : "Në pritje";
+    elements.formWrap.hidden = false;
+    elements.room.focus();
+}
+
+function closeForm() {
+    editingId = null;
+    elements.form.reset();
+    elements.formMessage.textContent = "";
+    elements.formWrap.hidden = true;
+}
+
+function validateReservation() {
+    if (!elements.room.value || !elements.date.value || !elements.start.value ||
+        !elements.end.value || !elements.person.value.trim()) {
+        return "Plotëso të gjitha fushat.";
+    }
+    if (elements.person.value.trim().length < 3) {
+        return "Emri i rezervuesit duhet të ketë të paktën 3 shkronja.";
+    }
+    if (elements.end.value <= elements.start.value) {
+        return "Ora e mbarimit duhet të jetë pas orës së fillimit.";
+    }
+
+    const overlap = reservations.some((item) =>
+        item.id !== editingId &&
+        item.room === elements.room.value &&
+        item.date === elements.date.value &&
+        item.status !== "Anuluar" &&
+        elements.start.value < item.end &&
+        elements.end.value > item.start
+    );
+    if (overlap) {
+        return "Kjo sallë është rezervuar tashmë në intervalin e zgjedhur.";
+    }
+    return "";
+}
+
+elements.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const error = validateReservation();
+    if (error) {
+        elements.formMessage.textContent = error;
+        return;
+    }
+
+    const reservation = {
+        id: editingId || Date.now(),
+        room: elements.room.value,
+        date: elements.date.value,
+        start: elements.start.value,
+        end: elements.end.value,
+        person: elements.person.value.trim(),
+        status: elements.status.value
+    };
+
+    if (editingId) {
+        reservations = reservations.map((item) => item.id === editingId ? reservation : item);
+    } else {
+        reservations.push(reservation);
+    }
+
+    saveReservations();
+    closeForm();
+    renderReservations();
+});
+
+elements.body.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+    if (button.dataset.action === "edit") {
+        const reservation = reservations.find((item) => item.id === id);
+        if (reservation) openForm(reservation);
+    }
+
+    if (button.dataset.action === "delete") {
+        const reservation = reservations.find((item) => item.id === id);
+        if (reservation && window.confirm(`Fshi rezervimin për “${reservation.room}”?`)) {
+            reservations = reservations.filter((item) => item.id !== id);
+            saveReservations();
+            renderReservations();
+        }
+    }
+});
+
+elements.search.addEventListener("input", renderReservations);
+elements.statusFilter.addEventListener("change", renderReservations);
+document.querySelector("#new-reservation-button").addEventListener("click", () => openForm());
+document.querySelector("#cancel-button").addEventListener("click", closeForm);
+
+document.querySelectorAll(".nav-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".nav-button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelector("#page-title").textContent =
+            button.dataset.view === "reservations" ? "Rezervimet" : "Paneli kryesor";
     });
 });
+
+renderReservations();
