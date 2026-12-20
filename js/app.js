@@ -52,6 +52,12 @@ function formatDate(date) {
     return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : date;
 }
 
+function getLocalDateValue() {
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    return localDate.toISOString().slice(0, 10);
+}
+
 function escapeStatusClass(status) {
     if (status === "Miratuar") return "status-miratuar";
     if (status === "Anuluar") return "status-anuluar";
@@ -140,6 +146,7 @@ function openForm(item = null) {
     elements.formMessage.textContent = "";
     elements.room.value = item ? item.room : "";
     elements.date.value = item ? item.date : "";
+    elements.date.min = item && item.date < getLocalDateValue() ? item.date : getLocalDateValue();
     elements.start.value = item ? item.start : "";
     elements.end.value = item ? item.end : "";
     elements.person.value = item ? item.person : "";
@@ -159,6 +166,9 @@ function validateReservation() {
     if (!elements.room.value || !elements.date.value || !elements.start.value ||
         !elements.end.value || !elements.person.value.trim()) {
         return "Plotëso të gjitha fushat.";
+    }
+    if (!editingId && elements.date.value < getLocalDateValue()) {
+        return "Data e rezervimit nuk mund të jetë në të kaluarën.";
     }
     if (elements.person.value.trim().length < 3) {
         return "Emri i rezervuesit duhet të ketë të paktën 3 shkronja.";

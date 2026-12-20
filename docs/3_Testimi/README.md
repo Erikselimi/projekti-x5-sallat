@@ -39,16 +39,17 @@
 | TC08 | Ekziston rezervim | Shto, rifresko faqen | Të dhëna të ruajtura | Rezervimi mbetet |
 | TC09 | Ekziston rezervim | Kliko Ndrysho dhe ruaj | Orë e ndryshuar | Rreshti përditësohet |
 | TC10 | Ekziston rezervim | Kliko Fshi dhe konfirmo | ID e rezervimit | Rreshti largohet |
+| TC11 | Formulari i ri hapur | Vendos një datë para ditës së sotme dhe ruaj | Datë e kaluar | Rezervimi nuk ruhet dhe shfaqet mesazhi për datën |
 
 ## Ekuivalenca dhe vlerat kufitare
 Fusha “emri i rezervuesit”: klasa e pavlefshme 0–2 shkronja; klasa e vlefshme 3–60 shkronja; jashtë limitit më shumë se 60 shkronja. Vlera kufitare 2, 3, 60 dhe 61.
 
 ## Matrica e gjurmueshmërisë
-| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| RF1 Shfaq sallat | X | X | X | X | X | X | X | X | X | X |
-| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  |
-| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |
-| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |
-| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |
-| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |
+| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 | TC11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| RF1 Shfaq sallat | X | X | X | X | X | X | X | X | X | X | X |
+| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  | X |
+| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |  |
+| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |  |
+| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |  |
+| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |  |
