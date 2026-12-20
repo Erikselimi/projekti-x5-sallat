@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Skica e panelit kryesor</title>
+  <desc id="desc">Wireframe i panelit të rezervimit të sallave në ekran desktop.</desc>
+  <rect width="1200" height="760" fill="#f4f7fb"/>
+  <rect x="0" y="0" width="220" height="760" fill="#18263d"/>
+  <circle cx="48" cy="50" r="22" fill="#fff" stroke="#6d7e9a" stroke-width="2"/>
+  <text x="84" y="48" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700">Gjin Gazulli</text>
+  <text x="84" y="68" fill="#c7d2e2" font-family="Arial,sans-serif" font-size="13">Rezervime sallash</text>
+  <rect x="18" y="110" width="184" height="42" rx="8" fill="#263a5a"/>
+  <text x="34" y="137" fill="#fff" font-family="Arial,sans-serif" font-size="15">Paneli kryesor</text>
+  <text x="34" y="186" fill="#fff" font-family="Arial,sans-serif" font-size="15">Rezervimet</text>
+  <text x="256" y="52" fill="#68778d" font-family="Arial,sans-serif" font-size="14">X-5 · 2026/2027</text>
+  <text x="256" y="93" fill="#18263d" font-family="Arial,sans-serif" font-size="28" font-weight="700">Paneli kryesor</text>
+  <rect x="1018" y="32" width="160" height="44" rx="8" fill="#315be9"/>
+  <text x="1034" y="60" fill="#fff" font-family="Arial,sans-serif" font-size="15">+ Rezervim i ri</text>
+  <g fill="#fff" stroke="#dfe5ef" stroke-width="2">
+    <rect x="256" y="120" width="285" height="100" rx="12"/>
+    <rect x="565" y="120" width="285" height="100" rx="12"/>
+    <rect x="874" y="120" width="304" height="100" rx="12"/>
+    <rect x="256" y="245" width="922" height="465" rx="12"/>
+  </g>
+  <g fill="#68778d" font-family="Arial,sans-serif" font-size="14">
+    <text x="278" y="155">Totali i rezervimeve</text><text x="278" y="194" fill="#18263d" font-size="26" font-weight="700">5</text>
+    <text x="587" y="155">Të miratuara</text><text x="587" y="194" fill="#18263d" font-size="26" font-weight="700">3</text>
+    <text x="896" y="155">Në pritje</text><text x="896" y="194" fill="#18263d" font-size="26" font-weight="700">1</text>
+    <text x="278" y="288" fill="#18263d" font-size="21" font-weight="700">Rezervimet e fundit</text>
+    <text x="278" y="316">Përmbledhje e rezervimeve më të reja</text>
+    <text x="286" y="355" font-weight="700">Salla</text><text x="496" y="355" font-weight="700">Data</text>
+    <text x="650" y="355" font-weight="700">Ora</text><text x="810" y="355" font-weight="700">Rezervuar nga</text><text x="1055" y="355" font-weight="700">Statusi</text>
+  </g>
+  <g stroke="#e2e6ee" stroke-width="1"><path d="M278 368H1156M278 425H1156M278 482H1156M278 539H1156M278 596H1156M278 653H1156"/></g>
+  <g fill="#25344c" font-family="Arial,sans-serif" font-size="14">
+    <text x="286" y="402">Salla e aktiviteteve</text><text x="496" y="402">16.01.2027</text><text x="650" y="402">12:00–13:00</text><text x="810" y="402">Koordinatori i aktiviteteve</text><text x="1055" y="402">Miratuar</text>
+    <text x="286" y="459">Salla e Sportit</text><text x="496" y="459">15.01.2027</text><text x="650" y="459">10:00–11:00</text><text x="810" y="459">Mësuesi i sportit</text><text x="1055" y="459">Anuluar</text>
+    <text x="286" y="516">Salla Konferencave</text><text x="496" y="516">14.01.2027</text><text x="650" y="516">13:00–14:30</text><text x="810" y="516">Kryetari i klubit</text><text x="1055" y="516">Miratuar</text>
+    <text x="286" y="573">Salla e Muzikës</text><text x="496" y="573">13.01.2027</text><text x="650" y="573">11:00–12:00</text><text x="810" y="573">Mësimdhënësi 2</text><text x="1055" y="573">Në pritje</text>
+    <text x="286" y="630">Laboratori i TIK-ut</text><text x="496" y="630">12.01.2027</text><text x="650" y="630">09:00–10:30</text><text x="810" y="630">Mësimdhënësi 1</text><text x="1055" y="630">Miratuar</text>
+  </g>
+</svg>

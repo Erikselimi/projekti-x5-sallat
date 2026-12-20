@@ -1,11 +1,11 @@
 const STORAGE_KEY = "school-room-reservations";
 
 const defaultReservations = [
-    { id: 1, room: "Laboratori i TIK-ut", date: "2026-12-15", start: "09:00", end: "10:30", person: "Mësimdhënësi 1", status: "Miratuar" },
-    { id: 2, room: "Salla e Muzikës", date: "2026-12-16", start: "11:00", end: "12:00", person: "Mësimdhënësi 2", status: "Në pritje" },
-    { id: 3, room: "Salla Konferencave", date: "2026-12-17", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
-    { id: 4, room: "Salla e Sportit", date: "2026-12-18", start: "10:00", end: "11:00", person: "Mësuesi i sportit", status: "Anuluar" },
-    { id: 5, room: "Biblioteka", date: "2026-12-19", start: "12:00", end: "13:00", person: "Bibliotekarja", status: "Miratuar" }
+    { id: 1, room: "Laboratori i TIK-ut", date: "2027-01-12", start: "09:00", end: "10:30", person: "Mësimdhënësi 1", status: "Miratuar" },
+    { id: 2, room: "Salla e Muzikës", date: "2027-01-13", start: "11:00", end: "12:00", person: "Mësimdhënësi 2", status: "Në pritje" },
+    { id: 3, room: "Salla Konferencave", date: "2027-01-14", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
+    { id: 4, room: "Salla e Sportit", date: "2027-01-15", start: "10:00", end: "11:00", person: "Mësuesi i sportit", status: "Anuluar" },
+    { id: 5, room: "Salla e aktiviteteve", date: "2027-01-16", start: "12:00", end: "13:00", person: "Koordinatori i aktiviteteve", status: "Miratuar" }
 ];
 
 let reservations = loadReservations();

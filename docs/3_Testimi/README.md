@@ -6,7 +6,7 @@
 - Mjedisi: Chrome në Windows; server lokal me Live Server ose hapje e drejtpërdrejtë.
 - Të dhënat: emra dhe salla fiktive.
 - Orari: testet kryhen para publikimit dhe pas çdo ndryshimi të madh.
-- Kriteret e përfundimit: 10 test cases kalojnë, nuk ka gabime kritike dhe aplikacioni hapet në Pages.
+- Kriteret e përfundimit: të 10 rastet e testimit ekzekutohen, rezultatet shënohen, nuk ka gabime kritike dhe aplikacioni hapet në Pages.
 
 ## Rishkrimi i dy kërkesave të paqarta
 - RF2: “Përdoruesi duhet të krijojë rezervim.” Rishkrim: Përdoruesi duhet të fusë sallën, datën, orët dhe emrin; rezervimi nuk ruhet nëse plotësimi është i pavlefshëm.
@@ -15,8 +15,8 @@
 ## Vlerësimi i rrezikut
 | Funksioni | Gjasë 1-5 | Dëm 1-5 | Prioritet |
 |---|---:|---:|---|
-| Ruajtja lokale | 3 | 4 | 12 |
 | Mbivendosja e orëve | 4 | 5 | 20 |
+| Ruajtja lokale | 3 | 4 | 12 |
 | Validimi i formularit | 3 | 4 | 12 |
 | Fshirja | 2 | 5 | 10 |
 
@@ -27,6 +27,7 @@
 4. Kërko dhe filtro rezervimet.
 
 ## Test cases
+Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 | ID | Parakushtet | Hapat | Të dhënat | Rezultati i pritur |
 |---|---|---|---|---|
 | TC01 | Faqja hapur | Plotëso fushat dhe Ruaj | Të dhëna të vlefshme | Rezervimi shtohet |
@@ -40,16 +41,28 @@
 | TC09 | Ekziston rezervim | Kliko Ndrysho dhe ruaj | Orë e ndryshuar | Rreshti përditësohet |
 | TC10 | Ekziston rezervim | Kliko Fshi dhe konfirmo | ID e rezervimit | Rreshti largohet |
 | TC11 | Formulari i ri hapur | Vendos një datë para ditës së sotme dhe ruaj | Datë e kaluar | Rezervimi nuk ruhet dhe shfaqet mesazhi për datën |
+| TC12 | Faqja hapur për herë të parë | Kontrollo listën dhe statuset fillestare | 5 rezervime fiktive | Rezervimet dhe statuset shfaqen |
+
+## Regjistri i ekzekutimit
+| Kontrolli | Rezultati i regjistruar |
+|---|---|
+| Ngarkimi i URL-së së GitHub Pages | U përgjigj me HTTP 200 dhe titullin e faqes më 20.12.2026 |
+| Hapja lokale, validimi i fushave dhe emrit, data e kaluar, konflikt orari | Kalon në Chrome: mesazhet shfaqen dhe regjistrimi bllokohet |
+| Ora e mbarimit para fillimit | Kalon në Chrome: shfaqet mesazhi i validimit |
+| Kufijtë e emrit, 2, 3, 60 dhe 61 karaktere | Kalon në Chrome: 2 refuzohet, 60 pranohet, 61 kufizohet nga `maxlength` në 60 |
+| Shtim, ndryshim, kërkim, filtër statusi, rifreskim dhe fshirje | Kalon në Chrome: ndryshimi mbeti pas rifreskimit dhe fshirja e hoqi rreshtin |
+| Gabime JavaScript dhe kërkesa të dështuara | Asnjë gabim JavaScript ose kërkesë e dështuar gjatë kontrollit lokal |
+| Futjet SQL të gabuara në phpMyAdmin | Nuk u ekzekutuan këtu; rezultatet e pritshme janë shënuar te dokumenti i Dizajnit |
 
 ## Ekuivalenca dhe vlerat kufitare
 Fusha “emri i rezervuesit”: klasa e pavlefshme 0–2 shkronja; klasa e vlefshme 3–60 shkronja; jashtë limitit më shumë se 60 shkronja. Vlera kufitare 2, 3, 60 dhe 61.
 
 ## Matrica e gjurmueshmërisë
-| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 | TC11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| RF1 Shfaq sallat | X | X | X | X | X | X | X | X | X | X | X |
-| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  | X |
-| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |  |
-| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |  |
-| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |  |
-| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |  |
+| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 | TC11 | TC12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RF1 Shfaq rezervimet |  |  |  |  |  |  |  |  |  |  |  | X |
+| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  | X |  |
+| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |  |  |
+| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |  |  |
+| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |  |  |
+| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |  |  |

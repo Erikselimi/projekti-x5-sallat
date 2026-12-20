@@ -1,7 +1,7 @@
 # Moduli 2 - Dizajnimi
 
 ## Palët e interesit
-Nxënësit, mësuesit, administrata, personeli i bibliotekës dhe klubet e shkollës.
+Nxënësit, mësuesit, administrata dhe klubet e shkollës.
 
 ## Kërkesat funksionale
 1. Sistemi duhet të shfaqë sallat dhe statusin e tyre.
@@ -20,17 +20,20 @@ Nxënësit, mësuesit, administrata, personeli i bibliotekës dhe klubet e shkol
 1. Si mësues, dua të kërkoj një sallë të lirë, që të organizoj orën.
 2. Si administrator, dua të miratoj rezervime, që të shmangem konfliktet.
 3. Si klubist, dua të anuloj rezervimin tim, që të lirësoj sallën.
-4. Si bibliotekar, dua të filtroj sipas statusit, që të shoh rezervimet aktive.
+4. Si administrator, dua të filtroj sipas statusit, që të shoh rezervimet aktive.
 5. Si nxënës, dua të shoh orarin e sallave, që të marr pjesë në aktivitet.
+
+## Skica e ekranit kryesor
+Skica vektoriale e redaktueshme është [skica-ekranit.svg](skica-ekranit.svg).
 
 ## Entitetet
 | Tabela | Atributet dhe rregullat |
 |---|---|
-| Salla | id PK; emri VARCHAR(50) NOT NULL UNIQUE; kapaciteti INT NOT NULL CHECK > 0 |
-| Perdorues | id PK; emri VARCHAR(60) NOT NULL; roli ENUM NOT NULL; email VARCHAR(100) UNIQUE |
-| Rezervim | id PK; salla_id FK; perdorues_id FK; data DATE NOT NULL; ora_fillimi TIME NOT NULL; ora_mbarimi TIME NOT NULL |
-| Pajisje | id PK; emri VARCHAR(60) NOT NULL UNIQUE |
-| SallaPajisje | salla_id PK/FK; pajisje_id PK/FK |
+| Salla | `id INT` PK; `emri VARCHAR(50)` NOT NULL, UNIQUE; `kapaciteti INT` NOT NULL, CHECK > 0 |
+| Perdorues | `id INT` PK; `emri VARCHAR(60)` NOT NULL; `roli VARCHAR(20)` NOT NULL, DEFAULT 'Mesues'; `email VARCHAR(100)` UNIQUE, NULL lejohet |
+| Rezervim | `id INT` PK; `salla_id INT` NOT NULL FK; `perdorues_id INT` NOT NULL FK; `data DATE` NOT NULL; `ora_fillimi TIME` NOT NULL; `ora_mbarimi TIME` NOT NULL, CHECK pas orës së fillimit; `statusi VARCHAR(20)` NOT NULL, DEFAULT 'Ne pritje' |
+| Pajisje | `id INT` PK; `emri VARCHAR(60)` NOT NULL, UNIQUE |
+| Salla_Pajisje | `salla_id INT` PK/FK, NOT NULL; `pajisje_id INT` PK/FK, NOT NULL; PK e përbërë parandalon lidhje të dyfishta |
 
 ## Matrica CRUD
 | Roli | Salla | Rezervim | Përdorues | Pajisje |
@@ -40,14 +43,21 @@ Nxënësit, mësuesit, administrata, personeli i bibliotekës dhe klubet e shkol
 | Klubist | R | CR për rezervimin e vet | R | R |
 
 ## Normalizimi
-Tabela e paharmonizuar mund të ruajë një rezervim me listë pajisjesh në një kolonë dhe emrin e përdoruesit në të njëjtin rresht.
-Anomali: shtimi i pajisjeve mund të kopjojë përdoruesin; ndryshimi i emrit të sallas mund të shkaktojë inconsistency; fshirja e rezervimit mund të humbë informacionin e pajisjes.
+Tabela e keqe `RezervimeKeq(id, salla, kapaciteti, perdoruesi, email, data, ora_fillimi, ora_mbarimi, pajisjet)` ruan pajisje me presje në një qelizë dhe përsërit të dhënat e sallës e përdoruesit në çdo rezervim.
 
-- 1NF: çdo qelizë ka një vlerë dhe çelësi primar përcaktohet.
-- 2NF: atribute të pavarura hiqen nga çelësi i përbërë.
-- 3NF: emrat e përdoruesve, sallave dhe pajisjeve vendosen në tabela më vete dhe rezervimi ruan vetëm çelësat e huaj.
+| id | salla | kapaciteti | perdoruesi | email | pajisjet |
+|---:|---|---:|---|---|---|
+| 1 | Laboratori TIK | 30 | Mësuesi 1 | mesues1@example.com | Projektor, Laptop |
+| 2 | Laboratori TIK | 30 | Mësuesi 2 | mesues2@example.com | Projektor, Laptop |
+
+Anomalitë: **përditësim** i kapacitetit kërkon ndryshimin e shumë rreshtave; **futje** e një pajisjeje të re kërkon rezervim të rremë; **fshirje** e rezervimit të fundit mund të heqë edhe të vetmin shënim për pajisjen e sallës.
+
+- 1NF: pajisjet ndahen në vlera atomike; çdo rresht identifikohet me PK.
+- 2NF: në tabelën lidhëse me PK të përbërë, atributet varen nga e gjithë çifti `salla_id, pajisje_id`; atributet e sallës/pajisjes zhvendosen te entitetet e tyre.
+- 3NF: emri/kapaciteti i sallës, të dhënat e përdoruesit dhe emri i pajisjes ruhen në tabelat përkatëse; `Rezervim` mban vetëm FK-të dhe atributet e rezervimit. `Salla_Pajisje` zgjidh marrëdhënien N:M.
 
 ## Testet e integritetit në bazë
+Këto provohen pas `schema.sql` dhe `seed.sql` në phpMyAdmin. Nëse provohen, shënohet mesazhi real i gabimit; rezultatet më poshtë janë të pritshme dhe nuk pretendojnë ekzekutim.
 1. Futje me çelës të huaj që nuk ekziston:
    `INSERT INTO Rezervim(id,salla_id,perdorues_id,data,ora_fillimi,ora_mbarimi) VALUES (99,999,1,'2026-12-20','10:00','11:00');`
    Rezultati i pritur: MySQL refuzon rreshtin për shkak të FK-së.

@@ -1,18 +1,18 @@
 # Moduli 4 - Publikimi
 
-## Planit i publikimit
+## Plani i publikimit
 - Mjediset: zhvillim lokal, GitHub repository publik, GitHub Pages.
-- Hapat: ruajtja e kodit, verifikimi lokal, commit/push, aktivizimi i Pages, verifikimi online.
+- Hapat: ruajtja e kodit, verifikimi lokal, commit/push, publikimi nga dega `main`, verifikimi online në GitHub Pages.
 - Komponentët e serverit: GitHub Pages shërben skedarët statikë; aplikacioni nuk kërkon server të veçantë.
-- Siguria: nuk përdoren të dhëna reale, fjalkalim, çelësa ose API; përmbajtja e përdoruesit shfaqet me textContent.
+- Siguria: përdoren vetëm të dhëna fiktive; nuk ka fjalëkalime, çelësa, API ose hyrje me llogari. Të dhënat ruhen veçmas në localStorage të shfletuesit. Përmbajtja e përdoruesit shfaqet me `textContent`.
 - Rollback: rikthimi në commit-in më të fundit të qëndrueshëm përmes GitHub dhe ripublikimi i Pages.
 
 ## Smoke test
-| Nr. | Kontrolli | Rezultati |
+| Nr. | Kontrolli | Rezultati i verifikimit |
 |---|---|---|
-| 1 | Aplikacioni hapet pa gabime në Console | Kalon |
-| 2 | Statistikat shfaqen | Kalon |
-| 3 | Shtohet një rezervim i vlefshëm | Kalon |
-| 4 | Ndryshimi dhe fshirja funksionojnë | Kalon |
-| 5 | Kërkimi dhe filtrimi funksionojnë | Kalon |
-| 6 | të dhënat mbeten pas rifreskimit | Kalon |
+| 1 | Faqja publike u përgjigj dhe dha titullin e aplikacionit | Kalon: HTTP 200, 20.12.2026 |
+| 2 | Pa gabime JavaScript ose kërkesa të dështuara | Kalon në kontrollin lokal në Chrome |
+| 3 | Statistikat shfaqen | Kalon: kartat shfaqin numrat e të dhënave fillestare |
+| 4 | Shto, ndrysho dhe fshi | Kalon në kontrollin lokal në Chrome |
+| 5 | Kërkimi dhe filtrimi | Kalon në kontrollin lokal në Chrome |
+| 6 | Të dhënat mbeten pas rifreskimit | Kalon në kontrollin lokal në Chrome |

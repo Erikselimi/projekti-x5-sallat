@@ -22,21 +22,7 @@ Publikim: projekti publikohet në GitHub dhe GitHub Pages.
 Mirëmbajtje: aplikacioni përmirësohet me bazë të ankesave dhe gabimeve.
 
 ## Flowchart dhe pseudokodi
-Funksioni kontrollon rezervimin e sallës: nëse plotësohen të gjitha fushat, për çdo rezervim ekzistues kontrollon nëse data, salla dhe intervali kohor përputhen.
-
-```text
-START
-LEXO sallen, daten, oren_fillimit, oren_mbarimit
-Nese fushat jane bosh
-  SHFAQ gabim
-PERNDryshe
-  PER cdo rezervim
-    Nese e njejta sallë, e njejta data dhe intervalet mbivendosen
-      SHFAQ “Salla është e zënë”
-      STOP
-  SHFAQ “Rezervimi u ruajt”
-STOP
-```
+Flowchart-i dhe pseudokodi për kontrollimin e konfliktit të orareve janë në [flowchart.md](flowchart.md).
 
 ## Teknologjitë
 - HTML: strukturon formularin, tabelën dhe navigimin.
@@ -51,8 +37,8 @@ STOP
 - `pajisje`: pajisjet e sallave.
 - `salla_pajisje`: lidhja N:M midis sallave dhe pajisjeve.
 
-## Licenca
-Projketi përdor licencën MIT. Fontet dhe ikonat përdoren nga sistemet e integruara të pamjes/AI; nuk ka burime të jashtme me atribucion të kërkuar.
+## Licencat e materialeve
+Kodi i projektit përdor MIT (shih `LICENSE`). Fonti Arial është font sistemi i pajisjes së përdoruesit. Nuk përdoren fotografi ose ikona të jashtme. Shih [listën e materialeve](../MATERIALET_E_HUAJA.md).
 
 ## Çmimi i projektit
 Formula: orët × vlera e orës + shpenzimet + fitimi.
