@@ -46,7 +46,7 @@ Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 ## Regjistri i ekzekutimit
 | Kontrolli | Rezultati i regjistruar |
 |---|---|
-| Ngarkimi i URL-së së GitHub Pages | U përgjigj me HTTP 200 dhe titullin e faqes më 20.12.2026 |
+| Versioni i GitHub Pages | URL-ja kthen HTTP 200, por ende shfaq versionin e vjetër pa logon; commit-i aktual nuk është publikuar atje |
 | Hapja lokale, validimi i fushave dhe emrit, data e kaluar, konflikt orari | Kalon në Chrome: mesazhet shfaqen dhe regjistrimi bllokohet |
 | Ora e mbarimit para fillimit | Kalon në Chrome: shfaqet mesazhi i validimit |
 | Kufijtë e emrit, 2, 3, 60 dhe 61 karaktere | Kalon në Chrome: 2 refuzohet, 60 pranohet, 61 kufizohet nga `maxlength` në 60 |
