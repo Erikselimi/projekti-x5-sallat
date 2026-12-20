@@ -31,6 +31,7 @@
                 <button id="new-reservation-button" class="primary-button" type="button">+ Rezervim i ri</button>
             </header>
 
+            <section id="dashboard-view" class="view-content" aria-label="Përmbledhje">
             <section class="statistics" aria-label="Statistika">
                 <article class="stat-card">
                     <span>Totali i rezervimeve</span>
@@ -46,6 +47,24 @@
                 </article>
             </section>
 
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Rezervimet e fundit</h2>
+                        <p>Përmbledhje e rezervimeve më të reja</p>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Salla</th><th>Data</th><th>Ora</th><th>Rezervuar nga</th><th>Statusi</th></tr></thead>
+                        <tbody id="recent-reservations-body"></tbody>
+                    </table>
+                </div>
+                <p id="recent-empty-message" class="empty-message" hidden>Nuk ka rezervime.</p>
+            </section>
+            </section>
+
+            <section id="reservations-view" class="view-content" aria-label="Menaxhimi i rezervimeve" hidden>
             <section class="panel">
                 <div class="panel-header">
                     <div>
@@ -133,6 +152,7 @@
                     </table>
                 </div>
                 <p id="empty-message" class="empty-message" hidden>Nuk u gjetën rezervime.</p>
+            </section>
             </section>
         </main>
     </div>

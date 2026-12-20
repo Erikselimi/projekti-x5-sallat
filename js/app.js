@@ -13,6 +13,8 @@ let editingId = null;
 
 const elements = {
     body: document.querySelector("#reservations-body"),
+    recentBody: document.querySelector("#recent-reservations-body"),
+    recentEmpty: document.querySelector("#recent-empty-message"),
     search: document.querySelector("#search-input"),
     statusFilter: document.querySelector("#status-filter"),
     formWrap: document.querySelector("#form-wrap"),
@@ -108,6 +110,28 @@ function renderReservations() {
     elements.total.textContent = String(reservations.length);
     elements.approved.textContent = String(reservations.filter((item) => item.status === "Miratuar").length);
     elements.pending.textContent = String(reservations.filter((item) => item.status === "Në pritje").length);
+
+    const recent = [...reservations].sort((a, b) =>
+        `${b.date}T${b.start}`.localeCompare(`${a.date}T${a.start}`)
+    ).slice(0, 5);
+    elements.recentBody.replaceChildren();
+    for (const item of recent) {
+        const row = document.createElement("tr");
+        const values = [item.room, formatDate(item.date), `${item.start}–${item.end}`, item.person];
+        for (const value of values) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        }
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `status ${escapeStatusClass(item.status)}`;
+        badge.textContent = item.status;
+        statusCell.append(badge);
+        row.append(statusCell);
+        elements.recentBody.append(row);
+    }
+    elements.recentEmpty.hidden = recent.length !== 0;
 }
 
 function openForm(item = null) {
@@ -208,16 +232,29 @@ elements.body.addEventListener("click", (event) => {
 
 elements.search.addEventListener("input", renderReservations);
 elements.statusFilter.addEventListener("change", renderReservations);
-document.querySelector("#new-reservation-button").addEventListener("click", () => openForm());
+function showView(viewName) {
+    const isReservations = viewName === "reservations";
+    document.querySelector("#dashboard-view").hidden = isReservations;
+    document.querySelector("#reservations-view").hidden = !isReservations;
+    document.querySelector("#page-title").textContent = isReservations ? "Rezervimet" : "Paneli kryesor";
+    document.querySelectorAll(".nav-button").forEach((item) => {
+        const isActive = item.dataset.view === viewName;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-current", isActive ? "page" : "false");
+    });
+}
+
+document.querySelector("#new-reservation-button").addEventListener("click", () => {
+    showView("reservations");
+    openForm();
+});
 document.querySelector("#cancel-button").addEventListener("click", closeForm);
 
 document.querySelectorAll(".nav-button").forEach((button) => {
     button.addEventListener("click", () => {
-        document.querySelectorAll(".nav-button").forEach((item) => item.classList.remove("active"));
-        button.classList.add("active");
-        document.querySelector("#page-title").textContent =
-            button.dataset.view === "reservations" ? "Rezervimet" : "Paneli kryesor";
+        showView(button.dataset.view);
     });
 });
 
+showView("dashboard");
 renderReservations();
