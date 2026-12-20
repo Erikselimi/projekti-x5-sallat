@@ -316,6 +316,18 @@ th {
     color: #991b1b;
 }
 
+.action-button.cancel {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.status-guide,
+.form-help {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .empty-message {
     padding: 18px;
     color: var(--muted);

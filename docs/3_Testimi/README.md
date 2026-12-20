@@ -18,7 +18,7 @@
 | Mbivendosja e orëve | 4 | 5 | 20 |
 | Ruajtja lokale | 3 | 4 | 12 |
 | Validimi i formularit | 3 | 4 | 12 |
-| Fshirja | 2 | 5 | 10 |
+| Anulimi i rezervimit | 2 | 5 | 10 |
 
 ## Skenarët e testit
 1. Shto rezervim.
@@ -42,6 +42,7 @@ Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 | TC10 | Ekziston rezervim | Kliko Fshi dhe konfirmo | ID e rezervimit | Rreshti largohet |
 | TC11 | Formulari i ri hapur | Vendos një datë para ditës së sotme dhe ruaj | Datë e kaluar | Rezervimi nuk ruhet dhe shfaqet mesazhi për datën |
 | TC12 | Faqja hapur për herë të parë | Kontrollo listën dhe statuset fillestare | 5 rezervime fiktive | Rezervimet dhe statuset shfaqen |
+| TC13 | Ekziston rezervim aktiv | Kliko “Anulo” dhe konfirmo | Rezervim në pritje | Statusi bëhet “Anuluar” dhe nuk llogaritet si aktiv |
 
 ## Regjistri i ekzekutimit
 | Kontrolli | Rezultati i regjistruar |
@@ -51,6 +52,8 @@ Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 | Ora e mbarimit para fillimit | Kalon në Chrome: shfaqet mesazhi i validimit |
 | Kufijtë e emrit, 2, 3, 60 dhe 61 karaktere | Kalon në Chrome: 2 refuzohet, 60 pranohet, 61 kufizohet nga `maxlength` në 60 |
 | Shtim, ndryshim, kërkim, filtër statusi, rifreskim dhe fshirje | Kalon në Chrome: ndryshimi mbeti pas rifreskimit dhe fshirja e hoqi rreshtin |
+| Anulimi nga veprimi “Anulo” | Kalon në Chrome: statusi u bë “Anuluar” dhe veprimi u hoq nga ai rresht |
+| Zgjedhja e sallave | Kalon në Chrome: formulari ofron 10 salla në dy grupe |
 | Gabime JavaScript dhe kërkesa të dështuara | Asnjë gabim JavaScript ose kërkesë e dështuar gjatë kontrollit lokal |
 | Futjet SQL të gabuara në phpMyAdmin | Nuk u ekzekutuan këtu; rezultatet e pritshme janë shënuar te dokumenti i Dizajnit |
 
@@ -58,11 +61,12 @@ Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 Fusha “emri i rezervuesit”: klasa e pavlefshme 0–2 shkronja; klasa e vlefshme 3–60 shkronja; jashtë limitit më shumë se 60 shkronja. Vlera kufitare 2, 3, 60 dhe 61.
 
 ## Matrica e gjurmueshmërisë
-| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 | TC11 | TC12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RF1 Shfaq rezervimet |  |  |  |  |  |  |  |  |  |  |  | X |
-| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  | X |  |
-| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |  |  |
-| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |  |  |
-| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |  |  |
-| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |  |  |
+| Kërkesa | TC01 | TC02 | TC03 | TC04 | TC05 | TC06 | TC07 | TC08 | TC09 | TC10 | TC11 | TC12 | TC13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RF1 Shfaq rezervimet |  |  |  |  |  |  |  |  |  |  |  | X |  |
+| RF2 Krijo rezervim | X | X | X | X | X |  |  | X |  |  | X |  |  |
+| RF3 Ndrysho rezervim |  |  |  |  |  |  |  |  | X |  |  |  |  |
+| RF4 Fshi rezervim |  |  |  |  |  |  |  |  |  | X |  |  |  |
+| RF5 Kërkim |  |  |  |  |  | X |  |  |  |  |  |  |  |
+| RF6 Filtër statusi |  |  |  |  |  |  | X |  |  |  |  |  |  |
+| RF7 Anulo rezervim |  |  |  |  |  |  |  |  |  |  |  |  | X |

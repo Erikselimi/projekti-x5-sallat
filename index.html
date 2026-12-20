@@ -88,6 +88,7 @@
                         </label>
                     </div>
                 </div>
+                <p class="status-guide"><strong>Në pritje</strong> = kërkesë e re · <strong>Miratuar</strong> = e pranuar · <strong>Anuluar</strong> = rezervimi nuk mbahet më.</p>
 
                 <div id="form-wrap" class="form-wrap" hidden>
                     <form id="reservation-form" novalidate>
@@ -97,11 +98,20 @@
                                 Salla
                                 <select id="room-input" required>
                                     <option value="">Zgjidh sallën</option>
-                                    <option>Salla Konferencave</option>
-                                    <option>Laboratori i TIK-ut</option>
-                                    <option>Salla e Sportit</option>
-                                    <option>Salla e Muzikës</option>
-                                    <option>Salla e aktiviteteve</option>
+                                    <optgroup label="Mësim dhe laboratorë">
+                                        <option>Laboratori i TIK-ut</option>
+                                        <option>Laboratori i Fizikës</option>
+                                        <option>Laboratori i Kimisë</option>
+                                        <option>Salla e Konferencave</option>
+                                    </optgroup>
+                                    <optgroup label="Takime dhe aktivitete">
+                                        <option>Salla e Sportit</option>
+                                        <option>Salla e Muzikës</option>
+                                        <option>Salla e aktiviteteve</option>
+                                        <option>Salla e mbledhjeve</option>
+                                        <option>Salla e trajnimeve</option>
+                                        <option>Salla e mediave</option>
+                                    </optgroup>
                                 </select>
                             </label>
                             <label>
@@ -120,18 +130,11 @@
                                 Rezervuar nga
                                 <input id="person-input" type="text" maxlength="60" required>
                             </label>
-                            <label>
-                                Statusi
-                                <select id="status-input" required>
-                                    <option value="Në pritje">Në pritje</option>
-                                    <option value="Miratuar">Miratuar</option>
-                                    <option value="Anuluar">Anuluar</option>
-                                </select>
-                            </label>
                         </div>
+                        <p id="status-help" class="form-help"></p>
                         <p id="form-message" class="form-message" role="alert"></p>
                         <div class="form-actions">
-                            <button id="cancel-button" class="secondary-button" type="button">Anulo</button>
+                            <button id="cancel-button" class="secondary-button" type="button">Mbyll</button>
                             <button class="primary-button" type="submit">Ruaj rezervimin</button>
                         </div>
                     </form>

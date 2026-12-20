@@ -13,6 +13,6 @@
 | 1 | Faqja publike shërben commit-in aktual | Nuk kalon ende: URL-ja kthen HTTP 200, por shfaq versionin e vjetër; aktivizimi/publikimi i Pages duhet kontrolluar te Settings → Pages |
 | 2 | Pa gabime JavaScript ose kërkesa të dështuara | Kalon në kontrollin lokal në Chrome |
 | 3 | Statistikat shfaqen | Kalon: kartat shfaqin numrat e të dhënave fillestare |
-| 4 | Shto, ndrysho dhe fshi | Kalon në kontrollin lokal në Chrome |
+| 4 | Shto, ndrysho, anulo dhe fshi | Kalon në kontrollin lokal në Chrome |
 | 5 | Kërkimi dhe filtrimi | Kalon në kontrollin lokal në Chrome |
 | 6 | Të dhënat mbeten pas rifreskimit | Kalon në kontrollin lokal në Chrome |

@@ -10,6 +10,8 @@ Nxënësit, mësuesit, administrata dhe klubet e shkollës.
 4. Përdoruesi duhet të fshijë rezervimin.
 5. Sistemi duhet të kërkojë rezervime sipas sallës ose personit.
 6. Sistemi duhet të filtrojë rezervimet sipas statusit.
+7. Përdoruesi duhet të anulojë rezervimin duke përdorur veprimin “Anulo”.
+8. Rezervimi i ri duhet të marrë automatikisht statusin “Në pritje”; vetëm një rezervim aktiv mund të anulohet.
 
 ## Kërkesat jofunksionale
 1. Aplikacioni duhet të jetë i përdorshëm në telefon dhe kompjuter.

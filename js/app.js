@@ -3,7 +3,7 @@ const STORAGE_KEY = "school-room-reservations";
 const defaultReservations = [
     { id: 1, room: "Laboratori i TIK-ut", date: "2027-01-12", start: "09:00", end: "10:30", person: "Mësimdhënësi 1", status: "Miratuar" },
     { id: 2, room: "Salla e Muzikës", date: "2027-01-13", start: "11:00", end: "12:00", person: "Mësimdhënësi 2", status: "Në pritje" },
-    { id: 3, room: "Salla Konferencave", date: "2027-01-14", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
+    { id: 3, room: "Salla e Konferencave", date: "2027-01-14", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
     { id: 4, room: "Salla e Sportit", date: "2027-01-15", start: "10:00", end: "11:00", person: "Mësuesi i sportit", status: "Anuluar" },
     { id: 5, room: "Salla e aktiviteteve", date: "2027-01-16", start: "12:00", end: "13:00", person: "Koordinatori i aktiviteteve", status: "Miratuar" }
 ];
@@ -26,7 +26,7 @@ const elements = {
     start: document.querySelector("#start-input"),
     end: document.querySelector("#end-input"),
     person: document.querySelector("#person-input"),
-    status: document.querySelector("#status-input"),
+    statusHelp: document.querySelector("#status-help"),
     empty: document.querySelector("#empty-message"),
     total: document.querySelector("#total-stat"),
     approved: document.querySelector("#approved-stat"),
@@ -107,7 +107,17 @@ function renderReservations() {
         deleteButton.dataset.action = "delete";
         deleteButton.dataset.id = String(item.id);
 
-        actionsCell.append(editButton, deleteButton);
+        actionsCell.append(editButton);
+        if (item.status !== "Anuluar") {
+            const cancelBookingButton = document.createElement("button");
+            cancelBookingButton.type = "button";
+            cancelBookingButton.className = "action-button cancel";
+            cancelBookingButton.textContent = "Anulo";
+            cancelBookingButton.dataset.action = "cancel";
+            cancelBookingButton.dataset.id = String(item.id);
+            actionsCell.append(cancelBookingButton);
+        }
+        actionsCell.append(deleteButton);
         row.append(roomCell, dateCell, timeCell, personCell, statusCell, actionsCell);
         elements.body.append(row);
     }
@@ -150,7 +160,9 @@ function openForm(item = null) {
     elements.start.value = item ? item.start : "";
     elements.end.value = item ? item.end : "";
     elements.person.value = item ? item.person : "";
-    elements.status.value = item ? item.status : "Në pritje";
+    elements.statusHelp.textContent = item
+        ? "Statusin mund ta ndryshosh me veprimin Anulo në listën e rezervimeve."
+        : "Rezervimi i ri nis si Në pritje. Nëse nuk duhet më, anuloje nga lista.";
     elements.formWrap.hidden = false;
     elements.room.focus();
 }
@@ -206,7 +218,9 @@ elements.form.addEventListener("submit", (event) => {
         start: elements.start.value,
         end: elements.end.value,
         person: elements.person.value.trim(),
-        status: elements.status.value
+        status: editingId
+            ? reservations.find((item) => item.id === editingId)?.status || "Në pritje"
+            : "Në pritje"
     };
 
     if (editingId) {
@@ -234,6 +248,16 @@ elements.body.addEventListener("click", (event) => {
         const reservation = reservations.find((item) => item.id === id);
         if (reservation && window.confirm(`Fshi rezervimin për “${reservation.room}”?`)) {
             reservations = reservations.filter((item) => item.id !== id);
+            saveReservations();
+            renderReservations();
+        }
+    }
+
+    if (button.dataset.action === "cancel") {
+        const reservation = reservations.find((item) => item.id === id);
+        if (reservation && reservation.status !== "Anuluar" &&
+            window.confirm(`Anulo rezervimin për “${reservation.room}”? Ai nuk do të llogaritet më si rezervim aktiv.`)) {
+            reservation.status = "Anuluar";
             saveReservations();
             renderReservations();
         }

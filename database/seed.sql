@@ -1,9 +1,14 @@
 INSERT INTO Salla VALUES
-(1, 'Salla Konferencave', 40),
+(1, 'Salla e Konferencave', 40),
 (2, 'Laboratori i TIK-ut', 30),
 (3, 'Salla e Sportit', 80),
-(4, 'Salla e Muzikes', 35),
-(5, 'Salla e aktiviteteve', 50);
+(4, 'Salla e Muzikës', 35),
+(5, 'Salla e aktiviteteve', 50),
+(6, 'Laboratori i Fizikës', 28),
+(7, 'Laboratori i Kimisë', 24),
+(8, 'Salla e mbledhjeve', 20),
+(9, 'Salla e trajnimeve', 32),
+(10, 'Salla e mediave', 18);
 
 INSERT INTO Perdorues VALUES
 (1, 'Mesuesi 1', 'Mesues', 'mesues1@example.com'),

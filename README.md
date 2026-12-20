@@ -5,7 +5,8 @@ Aplikacion demonstrues web për shikimin dhe menaxhimin e rezervimeve të sallav
 ## Funksionet
 - Shfaqja dhe filtrimi i rezervimeve sipas sallës, personit dhe statusit.
 - Shtimi i rezervimeve me validim dhe kontroll të mbivendosjes së orareve.
-- Ndryshimi dhe fshirja e rezervimeve.
+- Ndryshimi, anulimi dhe fshirja e rezervimeve.
+- Zgjedhje nga 10 salla të ndara në grupe.
 - Statistika për numrin e rezervimeve.
 - Ruajtja në `localStorage` pas rifreskimit.
 - Ndërfaqe që përshtatet me ekranet e telefonit dhe kompjuterit.
@@ -14,6 +15,8 @@ Aplikacion demonstrues web për shikimin dhe menaxhimin e rezervimeve të sallav
 HTML5, CSS3, JavaScript, `localStorage` dhe SQL (modeli i databazës).
 
 Kjo është faqe statike: nuk ka PHP, backend, hyrje me llogari, apo databazë të lidhur. Ndryshimet ruhen vetëm në shfletuesin dhe pajisjen ku bëhen; vizitorët e tjerë nuk i ndajnë ato të dhëna. Skedarët SQL janë modelim për detyrën dhe nuk përdoren nga aplikacioni.
+
+Një rezervim i ri fillon si **Në pritje**. Veprimi **Anulo** e kalon rezervimin në **Anuluar**, që do të thotë se nuk është më aktiv dhe nuk e bllokon orarin.
 
 ## Si hapet
 1. Hap `index.html` në shfletues ose përdor Live Server.
