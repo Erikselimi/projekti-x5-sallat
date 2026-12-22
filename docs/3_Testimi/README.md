@@ -1,7 +1,7 @@
 # Moduli 3 - Testimi
 
 ## Plani i testimit
-- Qëllimi: kontrollohet korrektësia e validimit, rezervimit, kërkimit, fshirjes dhe ruajtjes.
+- Qëllimi: kontrollohet korrektësia e validimit, rezervimit, kërkimit, anulimit dhe ruajtjes.
 - Fushëveprimi: desktop dhe mobile, CRUD rezervimesh, filtrimi, statistika dhe localStorage.
 - Mjedisi: Chrome në Windows; server lokal me Live Server ose hapje e drejtpërdrejtë.
 - Të dhënat: emra dhe salla fiktive.
@@ -51,7 +51,7 @@ Kolona e fundit jep rezultatin e pritur, jo rezultat të ekzekutuar.
 | Hapja lokale, validimi i fushave dhe emrit, data e kaluar, konflikt orari | Kalon në Chrome: mesazhet shfaqen dhe regjistrimi bllokohet |
 | Ora e mbarimit para fillimit | Kalon në Chrome: shfaqet mesazhi i validimit |
 | Kufijtë e emrit, 2, 3, 60 dhe 61 karaktere | Kalon në Chrome: 2 refuzohet, 60 pranohet, 61 kufizohet nga `maxlength` në 60 |
-| Shtim, ndryshim, kërkim, filtër statusi, rifreskim dhe fshirje | Kalon në Chrome: ndryshimi mbeti pas rifreskimit dhe fshirja e hoqi rreshtin |
+| Shtim, ndryshim, kërkim, filtër statusi, rifreskim dhe anulim | Kalon në Chrome: ndryshimi mbeti pas rifreskimit dhe anulimi e shënoi rezervimin “Anuluar” pa e hequr nga historiku |
 | Anulimi nga veprimi “Anulo” | Kalon në Chrome: statusi u bë “Anuluar” dhe veprimi u hoq nga ai rresht |
 | Zgjedhja e sallave | Kalon në Chrome: formulari ofron 10 salla në dy grupe |
 | Gabime JavaScript dhe kërkesa të dështuara | Asnjë gabim JavaScript ose kërkesë e dështuar gjatë kontrollit lokal |

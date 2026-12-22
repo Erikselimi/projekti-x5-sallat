@@ -1,15 +1,10 @@
-const STORAGE_KEY = "school-room-reservations";
-
-const defaultReservations = [
-    { id: 1, room: "Laboratori i TIK-ut", date: "2027-01-12", start: "09:00", end: "10:30", person: "Mësimdhënësi 1", status: "Miratuar" },
-    { id: 2, room: "Salla e Muzikës", date: "2027-01-13", start: "11:00", end: "12:00", person: "Mësimdhënësi 2", status: "Në pritje" },
-    { id: 3, room: "Salla e Konferencave", date: "2027-01-14", start: "13:00", end: "14:30", person: "Kryetari i klubit", status: "Miratuar" },
-    { id: 4, room: "Salla e Sportit", date: "2027-01-15", start: "10:00", end: "11:00", person: "Mësuesi i sportit", status: "Anuluar" },
-    { id: 5, room: "Salla e aktiviteteve", date: "2027-01-16", start: "12:00", end: "13:00", person: "Koordinatori i aktiviteteve", status: "Miratuar" }
-];
-
-let reservations = loadReservations();
+let reservations = [];
 let editingId = null;
+let liveChannel = null;
+const clientConfig = window.SUPABASE_CONFIG;
+const supabaseClient = clientConfig?.url && clientConfig?.publishableKey
+    ? window.supabase.createClient(clientConfig.url, clientConfig.publishableKey)
+    : null;
 
 const elements = {
     body: document.querySelector("#reservations-body"),
@@ -33,18 +28,23 @@ const elements = {
     pending: document.querySelector("#pending-stat")
 };
 
-function loadReservations() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : [...defaultReservations];
-    } catch (error) {
-        console.error("Nuk u ngarkuan rezervimet nga localStorage:", error);
-        return [...defaultReservations];
-    }
-}
-
-function saveReservations() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
+async function loadReservations() {
+    const { data, error } = await supabaseClient
+        .from("reservations")
+        .select("id, room, booking_date, start_time, end_time, person, status")
+        .order("booking_date", { ascending: true })
+        .order("start_time", { ascending: true });
+    if (error) throw error;
+    reservations = data.map((row) => ({
+        id: row.id,
+        room: row.room,
+        date: row.booking_date,
+        start: row.start_time.slice(0, 5),
+        end: row.end_time.slice(0, 5),
+        person: row.person,
+        status: row.status
+    }));
+    renderReservations();
 }
 
 function formatDate(date) {
@@ -100,13 +100,6 @@ function renderReservations() {
         editButton.dataset.action = "edit";
         editButton.dataset.id = String(item.id);
 
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.className = "action-button delete";
-        deleteButton.textContent = "Fshi";
-        deleteButton.dataset.action = "delete";
-        deleteButton.dataset.id = String(item.id);
-
         actionsCell.append(editButton);
         if (item.status !== "Anuluar") {
             const cancelBookingButton = document.createElement("button");
@@ -117,7 +110,6 @@ function renderReservations() {
             cancelBookingButton.dataset.id = String(item.id);
             actionsCell.append(cancelBookingButton);
         }
-        actionsCell.append(deleteButton);
         row.append(roomCell, dateCell, timeCell, personCell, statusCell, actionsCell);
         elements.body.append(row);
     }
@@ -203,7 +195,7 @@ function validateReservation() {
     return "";
 }
 
-elements.form.addEventListener("submit", (event) => {
+elements.form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const error = validateReservation();
     if (error) {
@@ -223,18 +215,29 @@ elements.form.addEventListener("submit", (event) => {
             : "Në pritje"
     };
 
-    if (editingId) {
-        reservations = reservations.map((item) => item.id === editingId ? reservation : item);
-    } else {
-        reservations.push(reservation);
+    const row = {
+        room: reservation.room,
+        booking_date: reservation.date,
+        start_time: `${reservation.start}:00`,
+        end_time: `${reservation.end}:00`,
+        person: reservation.person,
+        status: reservation.status
+    };
+    const request = editingId
+        ? supabaseClient.from("reservations").update(row).eq("id", editingId)
+        : supabaseClient.from("reservations").insert(row);
+    const { error: saveError } = await request;
+    if (saveError) {
+        elements.formMessage.textContent = saveError.code === "23P01"
+            ? "Kjo sallë sapo u rezervua në atë orar. Rifresko listën dhe zgjidh një kohë tjetër."
+            : "Nuk u ruajt rezervimi. Kontrollo lidhjen ose provo të identifikohesh përsëri.";
+        return;
     }
-
-    saveReservations();
     closeForm();
-    renderReservations();
+    await loadReservations();
 });
 
-elements.body.addEventListener("click", (event) => {
+elements.body.addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
 
@@ -244,22 +247,17 @@ elements.body.addEventListener("click", (event) => {
         if (reservation) openForm(reservation);
     }
 
-    if (button.dataset.action === "delete") {
-        const reservation = reservations.find((item) => item.id === id);
-        if (reservation && window.confirm(`Fshi rezervimin për “${reservation.room}”?`)) {
-            reservations = reservations.filter((item) => item.id !== id);
-            saveReservations();
-            renderReservations();
-        }
-    }
-
     if (button.dataset.action === "cancel") {
         const reservation = reservations.find((item) => item.id === id);
         if (reservation && reservation.status !== "Anuluar" &&
             window.confirm(`Anulo rezervimin për “${reservation.room}”? Ai nuk do të llogaritet më si rezervim aktiv.`)) {
-            reservation.status = "Anuluar";
-            saveReservations();
-            renderReservations();
+            const { error } = await supabaseClient.from("reservations")
+                .update({ status: "Anuluar" }).eq("id", id);
+            if (error) {
+                window.alert("Nuk u anulua rezervimi. Kontrollo lidhjen ose provo të identifikohesh përsëri.");
+                return;
+            }
+            await loadReservations();
         }
     }
 });
@@ -290,5 +288,56 @@ document.querySelectorAll(".nav-button").forEach((button) => {
     });
 });
 
+const authElements = {
+    gate: document.querySelector("#auth-gate"),
+    app: document.querySelector(".app-shell"),
+    form: document.querySelector("#login-form"),
+    email: document.querySelector("#login-email"),
+    message: document.querySelector("#login-message"),
+    logout: document.querySelector("#logout-button")
+};
+
+async function enterApp(session) {
+    authElements.gate.hidden = Boolean(session);
+    authElements.app.hidden = !session;
+    if (!session) {
+        if (liveChannel) await supabaseClient.removeChannel(liveChannel);
+        liveChannel = null;
+        reservations = [];
+        return;
+    }
+    try {
+        await loadReservations();
+        if (!liveChannel) {
+            liveChannel = supabaseClient.channel("reservations-live")
+                .on("postgres_changes", { event: "*", schema: "public", table: "reservations" }, loadReservations)
+                .subscribe();
+        }
+    } catch (error) {
+        console.error(error);
+        authElements.message.textContent = "Nuk u ngarkuan rezervimet. Kontrollo konfigurimin dhe politikat e databazës.";
+    }
+}
+
+if (!supabaseClient) {
+    authElements.message.textContent = "Lidhja me databazën nuk është konfiguruar ende. Krijo js/supabase-config.js sipas skedarit shembull.";
+} else {
+    authElements.form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        authElements.message.textContent = "Po dërgohet lidhja e identifikimit…";
+        const { error } = await supabaseClient.auth.signInWithOtp({
+            email: authElements.email.value.trim(),
+            options: { shouldCreateUser: false, emailRedirectTo: window.location.href }
+        });
+        authElements.message.textContent = error
+            ? "Nuk u dërgua email-i. Kontrollo adresën dhe nëse je ftuar në projekt."
+            : "Kontrollo email-in dhe hape lidhjen e identifikimit.";
+    });
+    authElements.logout.addEventListener("click", () => supabaseClient.auth.signOut());
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+        window.setTimeout(() => enterApp(session), 0);
+    });
+    supabaseClient.auth.getSession().then(({ data }) => enterApp(data.session));
+}
+
 showView("dashboard");
-renderReservations();

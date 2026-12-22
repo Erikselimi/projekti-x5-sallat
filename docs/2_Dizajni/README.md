@@ -7,7 +7,6 @@ Nxënësit, mësuesit, administrata dhe klubet e shkollës.
 1. Sistemi duhet të shfaqë sallat dhe statusin e tyre.
 2. Përdoruesi i autorizuar duhet të krijojë rezervim.
 3. Përdoruesi duhet të ndryshojë rezervimin.
-4. Përdoruesi duhet të fshijë rezervimin.
 5. Sistemi duhet të kërkojë rezervime sipas sallës ose personit.
 6. Sistemi duhet të filtrojë rezervimet sipas statusit.
 7. Përdoruesi duhet të anulojë rezervimin duke përdorur veprimin “Anulo”.
@@ -66,3 +65,6 @@ Këto provohen pas `schema.sql` dhe `seed.sql` në phpMyAdmin. Nëse provohen, s
 2. Futje jashtë CHECK:
    `INSERT INTO Salla(id,emri,kapaciteti) VALUES (99,'Salla Test',0);`
    Rezultati i pritur: MySQL refuzon rreshtin sepse kapaciteti nuk është më i madh se 0.
+
+## Vendimi për anulim në vend të fshirjes
+Në ndërfaqe ofrohet anulimi, jo fshirja fizike. Kështu ruhet historiku dhe mund të dallohet një rezervim që është anuluar nga një rezervim që nuk ka ekzistuar; statusi “Anuluar” e përjashton nga rezervimet aktive. Në demonstrim nuk ka identifikim përdoruesi apo kërkesa auditimi, prandaj kjo është zgjedhje e thjeshtë për gjurmueshmëri dhe jo kontroll sigurie.
