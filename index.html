@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezervimi i Sallave të Shkollës</title>
     <link rel="icon" href="docs/assets/logo-gjin-gazulli.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css?v=20261220c">
+    <link rel="stylesheet" href="css/style.css?v=20261222d">
 </head>
 <body>
     <main id="auth-gate" class="auth-gate">
         <section class="auth-card">
             <h1>Rezervimet e sallave</h1>
-            <p>Identifikohu me email-in e ftuar për të parë dhe menaxhuar rezervimet e përbashkëta.</p>
+            <p id="auth-description">Identifikohu me email-in e ftuar për të parë dhe menaxhuar rezervimet e përbashkëta.</p>
             <form id="login-form">
                 <label for="login-email">Email-i i shkollës</label>
                 <input id="login-email" type="email" autocomplete="email" required>
@@ -41,8 +41,10 @@
                     <p class="eyebrow">X-5 · 2026/2027</p>
                     <h1 id="page-title">Paneli kryesor</h1>
                 </div>
-                <button id="new-reservation-button" class="primary-button" type="button">+ Rezervim i ri</button>
-                <button id="logout-button" class="secondary-button" type="button">Dil</button>
+                <div class="header-actions">
+                    <button id="new-reservation-button" class="primary-button" type="button">+ Rezervim i ri</button>
+                    <button id="logout-button" class="secondary-button" type="button">Dil</button>
+                </div>
             </header>
 
             <section id="dashboard-view" class="view-content" aria-label="Përmbledhje">
@@ -175,6 +177,6 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
-    <script src="js/app.js?v=20261222a"></script>
+    <script src="js/app.js?v=20261222e"></script>
 </body>
 </html>

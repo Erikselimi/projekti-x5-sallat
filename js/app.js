@@ -293,6 +293,7 @@ const authElements = {
     app: document.querySelector(".app-shell"),
     form: document.querySelector("#login-form"),
     email: document.querySelector("#login-email"),
+    description: document.querySelector("#auth-description"),
     message: document.querySelector("#login-message"),
     logout: document.querySelector("#logout-button")
 };
@@ -320,7 +321,9 @@ async function enterApp(session) {
 }
 
 if (!supabaseClient) {
-    authElements.message.textContent = "Lidhja me databazën nuk është konfiguruar ende. Krijo js/supabase-config.js sipas skedarit shembull.";
+    authElements.form.hidden = true;
+    authElements.description.textContent = "Lidhja me databazën nuk është konfiguruar ende.";
+    authElements.message.textContent = "Krijo js/supabase-config.js sipas skedarit shembull në repository, pastaj rifresko faqen.";
 } else {
     authElements.form.addEventListener("submit", async (event) => {
         event.preventDefault();
