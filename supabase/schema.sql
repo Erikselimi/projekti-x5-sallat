@@ -1,5 +1,5 @@
 ﻿-- Supabase/Postgres schema for the shared online app.
--- Run once in Supabase Dashboard > SQL Editor after creating a project.
+-- Safe to run again in Supabase Dashboard > SQL Editor.
 create extension if not exists btree_gist;
 
 create table if not exists public.reservations (
@@ -17,20 +17,36 @@ create table if not exists public.reservations (
 
 -- Prevent overlapping active bookings even if two signed-in users submit at once.
 -- Adjacent slots (10:00-11:00 and 11:00-12:00) are allowed.
-alter table public.reservations
-    add constraint reservations_no_active_overlap
-    exclude using gist (
-        room with =,
-        booking_date with =,
-        tsrange(booking_date + start_time, booking_date + end_time, '[)') with &&
-    ) where (status <> 'Anuluar');
+do $$
+begin
+    if not exists (
+        select 1 from pg_constraint
+        where conname = 'reservations_no_active_overlap'
+          and conrelid = 'public.reservations'::regclass
+    ) then
+        alter table public.reservations
+            add constraint reservations_no_active_overlap
+            exclude using gist (
+                room with =,
+                booking_date with =,
+                tsrange(booking_date + start_time, booking_date + end_time, '[)') with &&
+            ) where (status <> 'Anuluar');
+    end if;
+end;
+$$;
 
 alter table public.reservations enable row level security;
 revoke all on table public.reservations from anon, authenticated;
-grant select, insert, update on table public.reservations to authenticated;
+grant select on table public.reservations to anon, authenticated;
+grant insert, update on table public.reservations to authenticated;
 
-create policy "Signed-in users can read reservations"
-    on public.reservations for select to authenticated using (true);
+drop policy if exists "Guests and signed-in users can read reservations" on public.reservations;
+drop policy if exists "Signed-in users can read reservations" on public.reservations;
+drop policy if exists "Signed-in users can create reservations" on public.reservations;
+drop policy if exists "Signed-in users can update reservations" on public.reservations;
+
+create policy "Guests and signed-in users can read reservations"
+    on public.reservations for select to anon, authenticated using (true);
 create policy "Signed-in users can create reservations"
     on public.reservations for insert to authenticated with check (true);
 create policy "Signed-in users can update reservations"

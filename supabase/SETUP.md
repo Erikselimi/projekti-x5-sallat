@@ -4,12 +4,12 @@ The frontend is static. GitHub Pages (already used by this project) or Netlify s
 
 ## Create the database
 1. Create a Supabase project and keep the database password private.
-2. Open **SQL Editor** and run [`schema.sql`](schema.sql).
+2. Open **SQL Editor** and run [`schema.sql`](schema.sql). If you ran an earlier version already, run this updated file again; it skips the existing overlap constraint and refreshes the access policies.
 3. Under **Authentication → Providers / Sign In**, enable email OTP/magic-link sign-in. Disable public signups and invite only the school users who may manage bookings.
 4. Under **Authentication → URL Configuration**, add the deployed site URL (GitHub Pages or Netlify), any custom domain, and the local development URL to the allowed redirect URLs.
 5. Under **Database → Replication**, enable realtime for `public.reservations`.
 
-This initial policy lets invited, authenticated users read and manage all reservations. Signed-out visitors cannot read or change rows. The database also rejects overlapping active reservations, including simultaneous submissions. Cancellation updates the status to `Anuluar`, preserving history.
+The policies let anyone read reservations, while only signed-in users can insert or update them. The guest button is read-only in the interface, and the database independently rejects guest writes. Public visitors can see reservation details, including the reserver's name, so use only information intended to be visible to guests. Signed-in users can manage all reservations; this setup does not assign separate admin and staff roles. The database also rejects overlapping active reservations, including simultaneous submissions. Cancellation updates the status to `Anuluar`, preserving history.
 
 **Email delivery requirement:** Supabase's built-in SMTP only sends to members of the Supabase project organization and has a very low send limit. To send magic links to school addresses, configure a custom SMTP provider in Supabase Auth. Do not add all students or staff as project organization admins just to bypass this restriction. Until SMTP is set up, test only with an address belonging to the project organization.
 

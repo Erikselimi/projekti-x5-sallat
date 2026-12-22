@@ -44,6 +44,7 @@ body {
 .auth-card h1 { margin-top: 0; }
 .auth-card form { display: grid; gap: 12px; }
 .auth-card input { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.guest-button { width: 100%; margin-top: 14px; }
 
 /* Paraqitja kryesore dhe anashfryrja */
 .app-shell {

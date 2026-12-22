@@ -93,15 +93,16 @@ function renderReservations() {
         statusCell.append(statusBadge);
         const actionsCell = document.createElement("td");
 
-        const editButton = document.createElement("button");
-        editButton.type = "button";
-        editButton.className = "action-button";
-        editButton.textContent = "Ndrysho";
-        editButton.dataset.action = "edit";
-        editButton.dataset.id = String(item.id);
-
-        actionsCell.append(editButton);
-        if (item.status !== "Anuluar") {
+        if (!isGuest) {
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "action-button";
+            editButton.textContent = "Ndrysho";
+            editButton.dataset.action = "edit";
+            editButton.dataset.id = String(item.id);
+            actionsCell.append(editButton);
+        }
+        if (!isGuest && item.status !== "Anuluar") {
             const cancelBookingButton = document.createElement("button");
             cancelBookingButton.type = "button";
             cancelBookingButton.className = "action-button cancel";
@@ -110,7 +111,8 @@ function renderReservations() {
             cancelBookingButton.dataset.id = String(item.id);
             actionsCell.append(cancelBookingButton);
         }
-        row.append(roomCell, dateCell, timeCell, personCell, statusCell, actionsCell);
+        row.append(roomCell, dateCell, timeCell, personCell, statusCell);
+        if (!isGuest) row.append(actionsCell);
         elements.body.append(row);
     }
 
@@ -292,23 +294,33 @@ const authElements = {
     gate: document.querySelector("#auth-gate"),
     app: document.querySelector(".app-shell"),
     form: document.querySelector("#login-form"),
+    guest: document.querySelector("#guest-button"),
     email: document.querySelector("#login-email"),
     description: document.querySelector("#auth-description"),
     message: document.querySelector("#login-message"),
     logout: document.querySelector("#logout-button")
 };
+const dataError = document.querySelector("#data-error");
 
-async function enterApp(session) {
-    authElements.gate.hidden = Boolean(session);
-    authElements.app.hidden = !session;
-    if (!session) {
+async function enterApp(session, guestMode = false) {
+    isGuest = guestMode;
+    const canView = Boolean(session) || guestMode;
+    authElements.gate.hidden = canView;
+    authElements.app.hidden = !canView;
+    document.querySelector("#new-reservation-button").hidden = guestMode;
+    document.querySelector("#actions-header").hidden = guestMode;
+    authElements.logout.textContent = guestMode ? "Kthehu te hyrja" : "Dil";
+    elements.formWrap.hidden = true;
+    if (!canView) {
         if (liveChannel) await supabaseClient.removeChannel(liveChannel);
         liveChannel = null;
         reservations = [];
+        renderReservations();
         return;
     }
     try {
         await loadReservations();
+        dataError.hidden = true;
         if (!liveChannel) {
             liveChannel = supabaseClient.channel("reservations-live")
                 .on("postgres_changes", { event: "*", schema: "public", table: "reservations" }, loadReservations)
@@ -316,12 +328,14 @@ async function enterApp(session) {
         }
     } catch (error) {
         console.error(error);
-        authElements.message.textContent = "Nuk u ngarkuan rezervimet. Kontrollo konfigurimin dhe politikat e databazës.";
+        dataError.hidden = false;
+        dataError.textContent = "Rezervimet nuk u ngarkuan. Ekzekuto versionin e fundit të supabase/schema.sql në SQL Editor dhe kontrollo lidhjen.";
     }
 }
 
 if (!supabaseClient) {
     authElements.form.hidden = true;
+    authElements.guest.hidden = true;
     authElements.description.textContent = "Lidhja me databazën nuk është konfiguruar ende.";
     authElements.message.textContent = "Krijo js/supabase-config.js sipas skedarit shembull në repository, pastaj rifresko faqen.";
 } else {
@@ -336,7 +350,11 @@ if (!supabaseClient) {
             ? "Nuk u dërgua email-i. Kontrollo adresën dhe nëse je ftuar në projekt."
             : "Kontrollo email-in dhe hape lidhjen e identifikimit.";
     });
-    authElements.logout.addEventListener("click", () => supabaseClient.auth.signOut());
+    authElements.guest.addEventListener("click", () => enterApp(null, true));
+    authElements.logout.addEventListener("click", () => {
+        if (isGuest) enterApp(null, false);
+        else supabaseClient.auth.signOut();
+    });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
         window.setTimeout(() => enterApp(session), 0);
     });

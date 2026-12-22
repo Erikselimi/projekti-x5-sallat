@@ -11,12 +11,13 @@
     <main id="auth-gate" class="auth-gate">
         <section class="auth-card">
             <h1>Rezervimet e sallave</h1>
-            <p id="auth-description">Identifikohu me email-in e ftuar për të parë dhe menaxhuar rezervimet e përbashkëta.</p>
+            <p id="auth-description">Stafi i ftuar mund të identifikohet për të menaxhuar rezervimet. Mysafirët mund t'i shohin pa ndryshime.</p>
             <form id="login-form">
                 <label for="login-email">Email-i i shkollës</label>
                 <input id="login-email" type="email" autocomplete="email" required>
                 <button class="primary-button" type="submit">Dërgo lidhjen e identifikimit</button>
             </form>
+            <button id="guest-button" class="secondary-button guest-button" type="button">Hyr si mysafir · vetëm shikim</button>
             <p id="login-message" class="form-message" role="status"></p>
         </section>
     </main>
@@ -46,6 +47,7 @@
                     <button id="logout-button" class="secondary-button" type="button">Dil</button>
                 </div>
             </header>
+            <p id="data-error" class="form-message" role="alert" hidden></p>
 
             <section id="dashboard-view" class="view-content" aria-label="Përmbledhje">
             <section class="statistics" aria-label="Statistika">
@@ -164,7 +166,7 @@
                                 <th>Ora</th>
                                 <th>Rezervuar nga</th>
                                 <th>Statusi</th>
-                                <th>Veprime</th>
+                                <th id="actions-header">Veprime</th>
                             </tr>
                         </thead>
                         <tbody id="reservations-body"></tbody>
