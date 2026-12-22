@@ -45,6 +45,11 @@ body {
 .auth-card form { display: grid; gap: 12px; }
 .auth-card input { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .guest-button { width: 100%; margin-top: 14px; }
+.link-button { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--blue); text-decoration: underline; cursor: pointer; font: inherit; }
+.password-panel { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.password-panel summary { color: var(--blue); cursor: pointer; font-weight: 700; }
+.password-panel form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.password-panel input { min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 
 /* Paraqitja kryesore dhe anashfryrja */
 .app-shell {

@@ -294,6 +294,8 @@ const authElements = {
     gate: document.querySelector("#auth-gate"),
     app: document.querySelector(".app-shell"),
     form: document.querySelector("#login-form"),
+    loginPassword: document.querySelector("#login-password"),
+    magicLink: document.querySelector("#magic-link-button"),
     guest: document.querySelector("#guest-button"),
     email: document.querySelector("#login-email"),
     description: document.querySelector("#auth-description"),
@@ -301,6 +303,9 @@ const authElements = {
     logout: document.querySelector("#logout-button")
 };
 const dataError = document.querySelector("#data-error");
+const passwordPanel = document.querySelector("#password-panel");
+const passwordForm = document.querySelector("#password-form");
+const passwordMessage = document.querySelector("#password-message");
 
 async function enterApp(session, guestMode = false) {
     isGuest = guestMode;
@@ -309,6 +314,7 @@ async function enterApp(session, guestMode = false) {
     authElements.app.hidden = !canView;
     document.querySelector("#new-reservation-button").hidden = guestMode;
     document.querySelector("#actions-header").hidden = guestMode;
+    passwordPanel.hidden = !session;
     authElements.logout.textContent = guestMode ? "Kthehu te hyrja" : "Dil";
     elements.formWrap.hidden = true;
     if (!canView) {
@@ -335,33 +341,59 @@ async function enterApp(session, guestMode = false) {
 
 if (!supabaseClient) {
     authElements.form.hidden = true;
+    authElements.magicLink.hidden = true;
     authElements.guest.hidden = true;
     authElements.description.textContent = "Lidhja me databazën nuk është konfiguruar ende.";
     authElements.message.textContent = "Krijo js/supabase-config.js sipas skedarit shembull në repository, pastaj rifresko faqen.";
 } else {
     authElements.form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        authElements.message.textContent = "Po dërgohet lidhja e identifikimit…";
-        const { error } = await supabaseClient.auth.signInWithOtp({
+        authElements.message.textContent = "Po verifikohet hyrja…";
+        const { error } = await supabaseClient.auth.signInWithPassword({
             email: authElements.email.value.trim(),
+            password: authElements.loginPassword.value
+        });
+        authElements.message.textContent = error
+            ? "Email-i ose fjalëkalimi nuk përputhet. Nëse kjo llogari është krijuar me lidhje email-i, përdor hyrjen e parë për të vendosur fjalëkalim."
+            : "Hyrja u krye.";
+    });
+    authElements.magicLink.addEventListener("click", async () => {
+        const email = authElements.email.value.trim();
+        if (!email) {
+            authElements.message.textContent = "Shkruaj email-in e llogarisë më parë.";
+            authElements.email.focus();
+            return;
+        }
+        authElements.message.textContent = "Po dërgohet lidhja e parë e identifikimit…";
+        const { error } = await supabaseClient.auth.signInWithOtp({
+            email,
             options: { shouldCreateUser: false, emailRedirectTo: window.location.href }
         });
         if (!error) {
-            authElements.message.textContent = "Kontrollo email-in dhe hape lidhjen e identifikimit.";
+            authElements.message.textContent = "Hape lidhjen në email dhe pastaj vendos një fjalëkalim te paneli.";
         } else if (error.status === 429 || error.code === "over_email_send_rate_limit" ||
             error.message?.toLowerCase().includes("rate limit")) {
-            authElements.message.textContent = "Supabase ka kufizuar dërgimin e email-eve. Prit para se të kërkosh një lidhje tjetër, ose hyr si mysafir ndërkohë.";
-        } else if (error.code === "email_address_not_authorized" ||
-            error.message?.toLowerCase().includes("email address not authorized")) {
-            authElements.message.textContent = "Ky email nuk lejohet nga dërguesi provues i Supabase. Konfiguro SMTP të personalizuar në Auth settings.";
+            authElements.message.textContent = "Supabase kufizoi email-et. Prit derisa kufiri të rivendoset, ose hyr si mysafir.";
+        } else if (error.code === "email_address_not_authorized") {
+            authElements.message.textContent = "Ky email nuk lejohet nga dërguesi provues i Supabase. Kërko konfigurimin e SMTP-së.";
         } else {
-            authElements.message.textContent = "Nuk u dërgua email-i. Kontrollo adresën dhe nëse llogaria ekziston te Authentication → Users.";
+            authElements.message.textContent = "Nuk u dërgua lidhja. Kontrollo që llogaria ekziston te Authentication → Users.";
         }
     });
     authElements.guest.addEventListener("click", () => enterApp(null, true));
     authElements.logout.addEventListener("click", () => {
         if (isGuest) enterApp(null, false);
         else supabaseClient.auth.signOut();
+    });
+    passwordForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const password = document.querySelector("#new-password").value;
+        passwordMessage.textContent = "Po ruhet…";
+        const { error } = await supabaseClient.auth.updateUser({ password });
+        passwordMessage.textContent = error
+            ? "Nuk u ruajt fjalëkalimi. Provo një tjetër që nuk e ke përdorur më parë."
+            : "Fjalëkalimi u ruajt. Përdore bashkë me email-in herën tjetër.";
+        if (!error) passwordForm.reset();
     });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
         window.setTimeout(() => enterApp(session), 0);

@@ -11,12 +11,15 @@
     <main id="auth-gate" class="auth-gate">
         <section class="auth-card">
             <h1>Rezervimet e sallave</h1>
-            <p id="auth-description">Stafi i ftuar mund të identifikohet për të menaxhuar rezervimet. Mysafirët mund t'i shohin pa ndryshime.</p>
+            <p id="auth-description">Stafi i ftuar identifikohet me email dhe fjalëkalim. Mysafirët mund t'i shohin rezervimet pa ndryshime.</p>
             <form id="login-form">
-                <label for="login-email">Email-i i shkollës</label>
-                <input id="login-email" type="email" autocomplete="email" required>
-                <button class="primary-button" type="submit">Dërgo lidhjen e identifikimit</button>
+                <label for="login-email">Email-i i llogarisë</label>
+                <input id="login-email" type="email" autocomplete="username" required>
+                <label for="login-password">Fjalëkalimi</label>
+                <input id="login-password" type="password" autocomplete="current-password" required>
+                <button class="primary-button" type="submit">Hyr</button>
             </form>
+            <button id="magic-link-button" class="link-button" type="button">Hyrja e parë? Dërgo një lidhje me email</button>
             <button id="guest-button" class="secondary-button guest-button" type="button">Hyr si mysafir · vetëm shikim</button>
             <p id="login-message" class="form-message" role="status"></p>
         </section>
@@ -48,6 +51,15 @@
                 </div>
             </header>
             <p id="data-error" class="form-message" role="alert" hidden></p>
+            <details id="password-panel" class="password-panel" hidden>
+                <summary>Vendos ose ndrysho fjalëkalimin</summary>
+                <form id="password-form">
+                    <label for="new-password">Fjalëkalim i ri</label>
+                    <input id="new-password" type="password" autocomplete="new-password" minlength="12" required>
+                    <button class="secondary-button" type="submit">Ruaj fjalëkalimin</button>
+                    <p id="password-message" class="form-message" role="status"></p>
+                </form>
+            </details>
 
             <section id="dashboard-view" class="view-content" aria-label="Përmbledhje">
             <section class="statistics" aria-label="Statistika">
