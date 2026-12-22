@@ -346,9 +346,17 @@ if (!supabaseClient) {
             email: authElements.email.value.trim(),
             options: { shouldCreateUser: false, emailRedirectTo: window.location.href }
         });
-        authElements.message.textContent = error
-            ? "Nuk u dërgua email-i. Kontrollo adresën dhe nëse je ftuar në projekt."
-            : "Kontrollo email-in dhe hape lidhjen e identifikimit.";
+        if (!error) {
+            authElements.message.textContent = "Kontrollo email-in dhe hape lidhjen e identifikimit.";
+        } else if (error.status === 429 || error.code === "over_email_send_rate_limit" ||
+            error.message?.toLowerCase().includes("rate limit")) {
+            authElements.message.textContent = "Supabase ka kufizuar dërgimin e email-eve. Prit para se të kërkosh një lidhje tjetër, ose hyr si mysafir ndërkohë.";
+        } else if (error.code === "email_address_not_authorized" ||
+            error.message?.toLowerCase().includes("email address not authorized")) {
+            authElements.message.textContent = "Ky email nuk lejohet nga dërguesi provues i Supabase. Konfiguro SMTP të personalizuar në Auth settings.";
+        } else {
+            authElements.message.textContent = "Nuk u dërgua email-i. Kontrollo adresën dhe nëse llogaria ekziston te Authentication → Users.";
+        }
     });
     authElements.guest.addEventListener("click", () => enterApp(null, true));
     authElements.logout.addEventListener("click", () => {
